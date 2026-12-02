@@ -11,6 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Susun struktur folder
+        run: |
+          mkdir -p lib/models lib/database lib/components lib/pages assets/images test
+          mv main.dart theme.dart lib/ 2>/dev/null || true
+          mv user.dart program.dart stasiun.dart lib/models/ 2>/dev/null || true
+          mv data_service.dart favorite_store.dart firebase_service.dart local_service.dart seed_data.dart services.dart lib/database/ 2>/dev/null || true
+          mv async_list.dart custom_input.dart helpers.dart info_cards.dart navbar.dart rri_logo.dart lib/components/ 2>/dev/null || true
+          mv detail_page.dart home_page.dart login_page.dart profil_page.dart program_page.dart register_page.dart saran_page.dart sejarah_page.dart splash_page.dart stasiun_page.dart lib/pages/ 2>/dev/null || true
+          mv widget_test.dart test/ 2>/dev/null || true
+          mv .gitkeep assets/images/ 2>/dev/null || true
+          find . -path ./.git -prune -o -type f -name "*.dart" -print
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
